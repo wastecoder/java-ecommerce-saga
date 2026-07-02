@@ -1,4 +1,4 @@
-# 🛒 ShopFlow
+# ShopFlow
 
 O **ShopFlow** mantém uma operação de e-commerce distribuída consistente sem transações globais (2PC): cada
 pedido dispara uma **SAGA orquestrada** sobre **Apache Kafka** que coordena reserva de estoque, pagamento e
@@ -16,7 +16,7 @@ e **compensação** automática nos cenários de falha. Projeto backend, com cli
 
 ---
 
-## 📑 Sumário
+## Sumário
 
 - [Visão geral](#-visão-geral)
 - [Arquitetura](#-arquitetura)
@@ -33,7 +33,7 @@ e **compensação** automática nos cenários de falha. Projeto backend, com cli
 
 ---
 
-## 🎯 Visão geral
+## Visão geral
 
 Um pedido (`POST /orders`) dispara uma **SAGA orquestrada** pelo `order-service`: reservar estoque →
 autorizar pagamento → confirmar — com **compensação** automática (liberar estoque) quando o pagamento falha.
@@ -53,7 +53,7 @@ A visão de longo prazo (pós-MVP) está em [`doc/FUTURE-PROGRESS.md`](doc/FUTUR
 
 ---
 
-## 🏗 Arquitetura
+## Arquitetura
 
 Arquitetura hexagonal (ports & adapters) por serviço; dependências apontam para dentro
 (`adapter → application → domain`). Cada serviço tem seu próprio schema no PostgreSQL
@@ -115,7 +115,7 @@ domínio em [`doc/ARCHITECTURE.md`](doc/ARCHITECTURE.md).
 
 ---
 
-## 🔄 Fluxo da SAGA
+## Fluxo da SAGA
 
 O `order-service` é o **orquestrador**: emite comandos e reage às respostas, avançando ou **compensando** a
 saga. Estados do pedido: `PENDING → STOCK_RESERVED → PAID → CONFIRMED` (e os terminais `REJECTED` / `CANCELLED`).
@@ -129,7 +129,7 @@ chave de partição = `orderId`. O **diagrama de sequência** completo e a máqu
 
 ---
 
-## 🧰 Stack
+## Stack
 
 | Camada | Tecnologia |
 |---|---|
@@ -147,7 +147,7 @@ As decisões por trás dessas escolhas estão nos [ADRs](doc/README.md#adrs).
 
 ---
 
-## 🚀 Como rodar
+## Como rodar
 
 **Pré-requisitos:** Docker (+ Docker Compose) e JDK 21. No Windows, use `gradlew.bat` no lugar de `./gradlew`.
 
@@ -169,7 +169,7 @@ profiles e configuração em [`doc/DEVELOPMENT.md`](doc/DEVELOPMENT.md).
 
 ---
 
-## ▶️ O fluxo na prática
+## O fluxo na prática
 
 Caminho feliz (pedido → `CONFIRMED`), entrando pela borda (`api-gateway :8080`) com um JWT real do Keycloak:
 obtenha um token de `customer`, faça `POST /orders` (total < 1000) e, em ~1s, consulte
@@ -181,7 +181,7 @@ importável**? Há uma coleção **Postman** + script **HTTPie** prontos em [`po
 
 ---
 
-## 📈 Observabilidade
+## Observabilidade
 
 - **Métricas** — cada serviço expõe `/actuator/prometheus`; o **Prometheus** (`:9090`) raspa todos. Além das
   métricas padrão (HTTP, JVM, Kafka), há contadores de negócio (`shopflow_orders_placed_total`,
@@ -194,7 +194,7 @@ Guia operacional em [`doc/OBSERVABILITY.md`](doc/OBSERVABILITY.md).
 
 ---
 
-## 🔐 Segurança
+## Segurança
 
 Autenticação via **Keycloak** (realm `shopflow`, roles `CUSTOMER` / `ADMIN`). O **gateway** exige um JWT válido
 na borda e **encaminha** o `Authorization` para os serviços, que atuam como **resource servers** e aplicam as
@@ -212,7 +212,7 @@ JWT, exemplos `curl`) em [`doc/SECURITY.md`](doc/SECURITY.md).
 
 ---
 
-## ✅ Testes e qualidade
+## Testes e qualidade
 
 ```bash
 ./gradlew test              # testes unitários (sem Docker)
@@ -226,7 +226,7 @@ Object Mother e estilo de teste em [`doc/TESTS.md`](doc/TESTS.md).
 
 ---
 
-## 🧭 Decisões em destaque
+## Decisões em destaque
 
 | ADR | Tema |
 |---|---|
@@ -239,7 +239,7 @@ Object Mother e estilo de teste em [`doc/TESTS.md`](doc/TESTS.md).
 
 ---
 
-## 📚 Documentação
+## Documentação
 
 | Documento | Conteúdo |
 |---|---|
