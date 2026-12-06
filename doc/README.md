@@ -7,6 +7,7 @@ de entrada e um resumo; aqui está o detalhe. Documentação em **português**; 
 
 | Documento | Para quê serve |
 |---|---|
+| [MICROSERVICES.md](MICROSERVICES.md) | **Tour didático** pelos 6 microsserviços: o papel de cada um, como conversam (REST na borda + Kafka no miolo), a SAGA de ponta a ponta e os padrões que a sustentam (idempotência, DLT), com exemplos de **código real** comentados. Comece por aqui para aprender. |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Arquitetura hexagonal, estrutura de pacotes, fluxo da SAGA (sequência + máquina de estados), tópicos/contratos Kafka e modelo de domínio. |
 | [API.md](API.md) | Referência da API REST: endpoints, autenticação por rota, taxonomia de erros (RFC 7807) e o *walkthrough* do fluxo com `curl`. |
 | [postman/](../postman/README.md) | Coleção Postman (importável) + script HTTPie para exercitar a API ponta a ponta, com instruções de uso. |
@@ -33,6 +34,7 @@ Architecture Decision Records — o *porquê* de cada decisão estrutural.
 
 ## Por onde começar
 
+- Quero **aprender como os microsserviços funcionam** (tour guiado, com código) → [MICROSERVICES.md](MICROSERVICES.md)
 - Quero **entender a arquitetura / a SAGA** → [ARCHITECTURE.md](ARCHITECTURE.md)
 - Quero **usar a API** (endpoints, exemplos, erros) → [API.md](API.md)
 - Quero **uma coleção pronta** (Postman/HTTPie) → [postman/](../postman/README.md)
